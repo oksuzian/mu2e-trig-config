@@ -95,6 +95,23 @@ def fill_results(f, verbose=0):
 
 
 # --------------------------------------------------------------
+# Number of events that each module passed, for each trigger path
+def fill_module_passes(filename):
+    passes = {}
+    path = ""
+    with open(filename, "r") as f:
+        for line in f:
+            words = line.split()
+            if "TrigReport ----------" in line:  # start of a new table
+                path = words[words.index("path:") + 1] if "path:" in words else ""
+            elif path and len(words) == 7 and words[0] == "TrigReport":
+                # TrigReport, path ID, visited, passed, failed, error, name
+                if words[1].isdigit():
+                    passes[(path, words[-1])] = int(words[3])
+    return passes
+
+
+# --------------------------------------------------------------
 # Main execution
 if len(sys.argv) < 3:
     print(
@@ -168,6 +185,28 @@ for path in results_2:
         print(">>> Trigger path " + path + " in reference not found in local!")
         major_fail = True
 
+# Check for modules that no longer pass any event: a path with few accepted
+# events can lose one of its filters without a visible change of its rate
+module_passes_1 = fill_module_passes(file_1)
+module_passes_2 = fill_module_passes(file_2)
+if len(module_passes_1) == 0 or len(module_passes_2) == 0:
+    print(">>> Failed to retrieve the module counts!")
+    major_fail = True
+for path, module in module_passes_2:
+    reference = module_passes_2[(path, module)]
+    if reference == 0 or module_passes_1.get((path, module), -1) != 0:
+        continue
+    message = "module %s in path %s passes no events, %i in the reference" % (
+        module,
+        path,
+        reference,
+    )
+    if sqrt(reference) >= count_major_threshold:
+        major_fail = True
+        print(">>> Major change: " + message)
+    else:
+        minor_fail = True
+        print(">>> Minor change: " + message)
 
 if len(timing_1) == 0 or len(reference_time_1) == 0:
     print(">>> Failed to retrieve the timing information for the new processing!")
