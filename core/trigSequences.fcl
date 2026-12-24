@@ -387,7 +387,7 @@ TrigCrvPaths:{
 }
 
 TrigDAQPaths : {
-  msd_hits : [ MSDHitMaker, MSDHitFilter ]
+  msd_hits : [ @sequence::TrigRecoSequences.cfoDataGen, MsdHitsPS, MSDHitMaker, MSDHitFilter ]
 }
 
 TrigSequences:{
