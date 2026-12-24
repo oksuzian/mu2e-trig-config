@@ -1,7 +1,7 @@
 #------------------------------------------------------------------------------
-# runs the trigger reco
+# runs the trigger reco on simulated fragments, made by Offline/DAQ/test/digi_to_frag.fcl
 #------------------------------------------------------------------------------
-#  > mu2e --config mu2e-trig-config/test/triggerTest.fcl --source "your digis file" --TFile globalFilter.root --nevts=100
+#  > mu2e --config mu2e-trig-config/test/triggerFragmentTest.fcl --source "your fragments file" --TFile globalFilter.root --nevts=100
 #include "Offline/fcl/minimalMessageService.fcl"
 #include "Offline/fcl/standardServices.fcl"
 
@@ -45,6 +45,9 @@ physics : {
 }
 
 physics.trigger_paths : [@sequence::Trig_physMenu.trigger_paths]
+
+# digi_to_frag.fcl writes the offline plane and panel numbers, not the production panel numbers
+physics.producers.TrigMakeSD.addressing : "geographic"
 
 #include "Production/Validation/database.fcl"
 #include "Production/JobConfig/reco/drop_trigger.fcl"
