@@ -147,7 +147,7 @@ TrigTrkProducers : {
       ComboHitCollection       : "TrigComMakeSH"
       TestFlag                 : true
       HitSelectionBits         : []
-      HitBackgroundBits        : ["Background","Noisy","Dead"]
+      HitBackgroundBits        : ["Noisy","Dead"]
       HitNonNoiseSelectionBits : ["EnergySelection"]
       debugLevel               : 0
       minNStrawHits            : 12
