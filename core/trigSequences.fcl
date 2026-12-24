@@ -378,7 +378,7 @@ TrigTrkOnlyPaths:{
   trk_line_track : [ @sequence::TrigRecoSequences.cfoDataGen, TrkLineTrackPS,
     TrigMakeSD, TrigComMakeSH, TrkSHStrawHitFilter,
     TrkTCSimpleTimeCluster, TrkTCTCFilter,
-    TrigCosmicShowerVeto, TrigLineFinder, TrigLineSeedFilter,
+    TrigCosmicShowerVeto, TrigLineFinder, TrigLineTrackSeedFilter,
     TrigKKLine, TrigLineTrackFilter, TrkLineTrackTriggerInfoMerger ]
 }
 

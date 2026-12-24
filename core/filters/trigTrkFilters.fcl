@@ -45,6 +45,20 @@ TrigTrkFilters : {
       minNPanelStereo : 5
     }
 
+    TrigLineTrackSeedFilter: {
+      module_type: "CosmicSeedFilter"
+      CosmicTrackSeedCollection: "TrigLineFinder"
+      cosmicseedFitFlag: [
+        "HelixOK",
+        "HelixConverged"
+      ]
+      debugLevel: 0
+      minNStrawHits : 6
+      minFracStrawHits : 0.75
+      maxTheta : 1
+      minNPanelStereo : 1 # TrigLineTrackFilter makes the final choice, it also accepts vertical tracks
+    }
+
     TrigLineTrackFilter : {
       module_type   : KalSeedFilter
       kalSeedCollections : [ "TrigKKLine" ]
