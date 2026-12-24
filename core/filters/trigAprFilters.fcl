@@ -734,7 +734,7 @@ TrigAprFilters:{
       maxD0: 600
       minAbsLambda: 40
       minD0: -600
-      minMomentum: 30
+      minMomentum: 50
       minNStrawHits: 20
     }
   }
