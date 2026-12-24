@@ -1,5 +1,9 @@
 #!/usr/bin/env python
 # Generate timing test fcl
+#
+# The TimeTracker service records every module that runs, whether or not its path accepts
+# the event. A module shared by several paths is stored under one of them only, so sum
+# the TimeModule rows by module label and not by path.
 
 import os
 
@@ -58,29 +62,6 @@ def start_fcl(f):
 
 
 # --------------------------------------------------------------------------------
-# Add the timing paths for a specific path
-# --------------------------------------------------------------------------------
-def add_path(path, sequence_map, f, verbose):
-    if verbose > 0:
-        print(f"Adding path {path}")
-    module_list = ""
-    counter = 0
-    timing_list = f"Timing_paths.{path} : ["
-    for module in sequence_map[path]:
-        if "filter" in module.lower():
-            f.write(f"physics.{path}_timing_{counter} : [{module_list}]\n")
-            if counter > 0:
-                timing_list += ", "
-            timing_list += f"{path}_timing_{counter}"
-            counter += 1
-        if module_list == "":
-            module_list = module
-        else:
-            module_list = module_list + ", " + module
-    f.write(f"{timing_list} ]\n\n")
-
-
-# --------------------------------------------------------------------------------
 # Generate the fcl
 # --------------------------------------------------------------------------------
 def generate(name, paths, verbose):
@@ -93,10 +74,9 @@ def generate(name, paths, verbose):
             if path not in sequence_map:
                 print(f"!!! Path {path} not found in the sequence map!")
                 continue
-            add_path(path, sequence_map, f, verbose)
             if counter > 0:
                 trigger_paths += ", "
-            trigger_paths += f"{path}, @sequence::Timing_paths.{path}"
+            trigger_paths += f"{path}"
             counter += 1
         f.write(f"{trigger_paths} ]\n")
         print(f">>> Created timing fcl {name}")
