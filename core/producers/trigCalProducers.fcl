@@ -46,6 +46,7 @@ TrigCalProducers : {
 
   CaloHitMakerFast: {
     module_type   : "CaloHitsFromDTCEvents"
+    dataType      : 0  # 0: standard hit format, 1: debug format
     diagLevel     : 0
     deltaTPulses  : 5.
     nPEperMeV     : 30
